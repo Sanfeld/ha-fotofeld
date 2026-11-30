@@ -224,3 +224,17 @@ async def test_duplicates_viewer_says_why_a_picture_is_missing(hass: HomeAssista
     await hass.async_block_till_done()
     o = hass.states.get("image.fotofeld_server_duplicate_check_original")
     assert o.attributes["picture_error"] == "Windows could not read this file: Data error (cyclic redundancy check)."
+
+
+async def test_updates(hass: HomeAssistant, setup, fotofeld):
+    server = hass.states.get("update.fotofeld_server_fotofeld_update")
+    assert server is not None and server.state == "on"
+    assert server.attributes["installed_version"] == "1.9.1" and server.attributes["latest_version"] == "1.9.2"
+    assert hass.states.get("update.fotofeld_server_vision_update").state == "off"
+    assert hass.states.get("switch.fotofeld_server_update_automatically_at_night").state == "off"
+    await hass.services.async_call("update", "install", target={"entity_id": "update.fotofeld_server_fotofeld_update"}, blocking=True)
+    posts = [c for c in fotofeld.mock_calls if c[0] == "POST" and str(c[1]).endswith("/api/update")]
+    assert posts and posts[-1][2] == {"action": "install"}
+    await hass.services.async_call("switch", "turn_on", target={"entity_id": "switch.fotofeld_server_update_automatically_at_night"}, blocking=True)
+    posts = [c for c in fotofeld.mock_calls if c[0] == "POST" and str(c[1]).endswith("/api/update")]
+    assert posts[-1][2] == {"action": "auto", "on": True}

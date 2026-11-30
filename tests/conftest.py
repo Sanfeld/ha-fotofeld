@@ -10,6 +10,9 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.fotofeld.const import CONF_CODE, DOMAIN
 
 BASE = "http://192.168.1.231:8765"
+UPDATE = {"current": "1.9.1", "latest": "1.9.2", "available": True, "notes": "Faster thumbnails", "visionCurrent": "1.0.16",
+          "visionLatest": "1.0.16", "visionAvailable": False, "checkedAt": "2026-11-23T11:00:00", "state": "", "auto": False,
+          "lastResult": "", "error": "", "needsToken": False, "hasToken": True}
 INFO = {"name": "Fotofeld", "api": 2, "version": "1.1.0", "server": "SERVER", "features": ["stats", "events", "photos"]}
 STATS = {
     "name": "Fotofeld", "version": "1.1.0", "server": "SERVER", "folder": "E:\\Fotofeld", "updated": "2026-11-23T12:00:00",
@@ -69,4 +72,6 @@ def fotofeld(aioclient_mock):
     aioclient_mock.post(f"{BASE}/api/actions/vision", json={"result": "started"})
     aioclient_mock.post(f"{BASE}/api/actions/pause", json={"paused": True})
     aioclient_mock.post(f"{BASE}/api/actions/resume", json={"paused": False})
+    aioclient_mock.get(f"{BASE}/api/update", json=UPDATE)
+    aioclient_mock.post(f"{BASE}/api/update", json=UPDATE)
     return aioclient_mock

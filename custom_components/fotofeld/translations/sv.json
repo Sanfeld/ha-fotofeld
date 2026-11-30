@@ -134,6 +134,9 @@
     "switch": {
       "paused": {
         "name": "Pausad"
+      },
+      "auto_update": {
+        "name": "Uppdatera automatiskt på natten"
       }
     },
     "button": {
@@ -221,6 +224,14 @@
     "text": {
       "dup_filter": {
         "name": "Filter för dubblettkontroll"
+      }
+    },
+    "update": {
+      "update_server": {
+        "name": "Fotofeld-uppdatering"
+      },
+      "update_vision": {
+        "name": "Vision-uppdatering"
       }
     }
   },

@@ -134,6 +134,9 @@
     "switch": {
       "paused": {
         "name": "Paused"
+      },
+      "auto_update": {
+        "name": "Update automatically at night"
       }
     },
     "button": {
@@ -221,6 +224,14 @@
     "text": {
       "dup_filter": {
         "name": "Duplicate check filter"
+      }
+    },
+    "update": {
+      "update_server": {
+        "name": "Fotofeld update"
+      },
+      "update_vision": {
+        "name": "Vision update"
       }
     }
   },

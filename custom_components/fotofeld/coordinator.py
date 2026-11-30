@@ -38,6 +38,7 @@ class FotofeldData:
     subjects: list[str] = field(default_factory=list)
     frame: dict = field(default_factory=lambda: {"mode": "random", "name": None})
     dups: object = None      # DuplicateViewer
+    update_coordinator: object = None    # /api/update (update.py)
 
 
 def parse_time(value: Any) -> datetime | None:
